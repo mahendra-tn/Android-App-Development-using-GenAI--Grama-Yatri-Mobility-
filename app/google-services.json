@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "840059957800",
+    "project_id": "grama-yathri-ad263",
+    "storage_bucket": "grama-yathri-ad263.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:840059957800:android:1f0ecf5ca1f15f67113b1d",
+        "android_client_info": {
+          "package_name": "com.example.grama"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1OKRyZBm-KpENTJnMI8QEKgbNCvSptE4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

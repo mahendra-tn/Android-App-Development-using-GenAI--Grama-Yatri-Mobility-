@@ -1,0 +1,32 @@
+{
+  "rules": {
+    "routes": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "pings": {
+      "$routeId": {
+        ".read": true,
+        "$pingId": {
+          ".write": "auth != null && newData.child('userId').val() === auth.uid && newData.child('reporterName').isString() && newData.child('reporterName').val().length > 0",
+          ".validate": "newData.hasChildren(['id', 'routeId', 'stopId', 'userId', 'reporterName', 'type', 'timestamp', 'confidence']) && newData.child('routeId').val() === $routeId && newData.child('type').val().matches(/^(ON_BUS|PASSED)$/) && newData.child('confidence').val().matches(/^(LOW|MEDIUM|HIGH)$/)"
+        }
+      }
+    },
+    "alerts": {
+      "$routeId": {
+        ".read": true,
+        "$alertId": {
+          ".write": "auth != null && newData.child('reporterName').isString() && newData.child('reporterName').val().length > 0",
+          ".validate": "newData.hasChildren(['id', 'routeId', 'message', 'reporterName', 'timestamp']) && newData.child('routeId').val() === $routeId && newData.child('message').isString() && newData.child('message').val().length > 0"
+        }
+      }
+    },
+    "users": {
+      "$userId": {
+        ".read": "auth != null && auth.uid === $userId",
+        ".write": "auth != null && auth.uid === $userId"
+      }
+    }
+  }
+}
